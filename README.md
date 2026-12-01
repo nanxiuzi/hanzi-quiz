@@ -50,6 +50,37 @@ Select-String -Path (Get-ChildItem -Recurse -Include *.html,*.xml,*.txt).FullNam
 
 ---
 
+## 1.5 GitHub 仓库与 Pages（已配好）
+
+代码已经推到 GitHub，并且开了 Pages：
+
+- 仓库：`https://github.com/nanxiuzi/hanzi-arcade`（public）
+- 预览地址：`https://nanxiuzi.github.io/hanzi-arcade/`
+
+**为什么是 public**：GitHub Pages 对私有仓库要付费计划。这个站是公开给外国人用的，公开仓库没有影响。
+
+**以后改内容怎么发**：
+
+```powershell
+cd C:\Users\huangrx220406010\Doubao\chats\2026-12-01\new-chat-1\hanzi-arcade-site
+git add -A
+git commit -m "update"
+git push
+```
+
+推送后约 1 分钟自动重建，刷新 `nanxiuzi.github.io/hanzi-arcade/` 就能看到。
+
+**两个已经处理过的坑**：
+
+- 站内路径全部改成了相对路径（`favicon.svg`、`../assets/site.css` 等）。原来用的 `/favicon.svg` 在 `github.io/hanzi-arcade/` 这种子路径下会 404，现在不会了。
+- `_headers` 只在 Cloudflare 生效，GitHub Pages 会直接忽略它——不影响页面打开，只是少了那几个安全响应头。
+
+**绑自有域名**：仓库 Settings → Pages → Custom domain 填域名；DNS 那边给 `A` 记录（或 `CNAME` 指向 `nanxiuzi.github.io`）。绑完后建议在仓库根目录放一个 `CNAME` 文件写上域名，防止以后重新部署时丢配置。
+
+**建议**：GitHub 当"代码仓库 + 预览"，正式对外还是走 Cloudflare Pages 连这个仓库（push 即发布，而且对广告、重定向、缓存的控制更细）。两边可以同时存在，互不影响。
+
+---
+
 ## 2. 买域名
 
 **在哪买**
