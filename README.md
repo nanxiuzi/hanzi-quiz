@@ -1,4 +1,4 @@
-# Hanzi Arcade 上线手册（域名 → Cloudflare Pages → 广告）
+# Hanzi Quiz 上线手册（域名 → Cloudflare Pages → 广告）
 
 这个目录就是可直接部署的静态站点，没有构建步骤、没有依赖、没有服务端。上传即上线。
 
@@ -37,26 +37,32 @@
 
 ---
 
-## 1. 上线前唯一必做的事：替换域名占位符
+## 1. 域名已替换完成（hanziquiz.com）
 
-全站（`index.html`、`about.html`、`privacy.html`、`learn/*.html`、`sitemap.xml`、`robots.txt`、`ads.txt`）里都写着 `YOURDOMAIN.com`，还有 `hello@YOURDOMAIN.com` 这个邮箱。
+域名 `hanziquiz.com` 已于 2026-12-01 在阿里云购入，站内所有 `canonical`、`og:url`、`sitemap.xml`、`robots.txt`、`ads.txt` 以及 `hello@hanziquiz.com` 邮箱都已替换完毕，无需再手工处理。
 
-在你买好域名之后，进到 `hanzi-arcade-site` 目录，跑这一条（PowerShell，把 `hanziarcade.com` 换成你的域名）：
+如果以后换域名，重跑下面这条（把 `新域名.com` 换掉）即可：
 
 ```powershell
+cd C:\Users\huangrx220406010\Doubao\chats\2026-12-01\new-chat-1\hanzi-arcade-site
 Get-ChildItem -Recurse -Include *.html,*.xml,*.txt | ForEach-Object {
-  (Get-Content $_.FullName -Raw) -replace 'YOURDOMAIN\.com','hanziarcade.com' |
+  (Get-Content $_.FullName -Raw) -replace 'hanziquiz\.com','新域名.com' |
     Set-Content $_.FullName -NoNewline -Encoding utf8
 }
 ```
 
-替换完随手验一下：
+验一下有没有漏：
 
 ```powershell
-Select-String -Path (Get-ChildItem -Recurse -Include *.html,*.xml,*.txt).FullName -Pattern 'YOURDOMAIN'
+Select-String -Path (Get-ChildItem -Recurse -Include *.html,*.xml,*.txt).FullName -Pattern 'hanziquiz.com' -SimpleMatch
 ```
 
-没有输出就说明干净了。邮箱那行也会一起被换掉，记得去邮箱后台真的建一个 `hello@你的域名` 别名，否则 `about.html` 里那个链接是死的。
+**还有一件事必须手工做**：去邮箱后台建一个 `hello@hanziquiz.com` 别名（或用 Cloudflare Email Routing 免费转发到你的 Gmail），否则 `about.html` 和 `privacy.html` 里那个联系邮箱是死的，AdSense 审核会看出来。
+
+**域名侧两个前提**（在阿里云控制台完成，缺一个解析就不生效）：
+
+1. 域名完成**实名认证**（状态从「未实名」变「已实名」），否则会被 serverHold 暂停解析。
+2. 打开**自动续费**，避免忘记续费进入赎回期（恢复费 $200）。
 
 ---
 
@@ -64,8 +70,8 @@ Select-String -Path (Get-ChildItem -Recurse -Include *.html,*.xml,*.txt).FullNam
 
 代码已经推到 GitHub，并且开了 Pages：
 
-- 仓库：`https://github.com/nanxiuzi/hanzi-arcade`（public）
-- 预览地址：`https://nanxiuzi.github.io/hanzi-arcade/`
+- 仓库：`https://github.com/nanxiuzi/hanzi-quiz`（public）
+- 预览地址：`https://nanxiuzi.github.io/hanzi-quiz/`
 
 **为什么是 public**：GitHub Pages 对私有仓库要付费计划。这个站是公开给外国人用的，公开仓库没有影响。
 
@@ -78,11 +84,11 @@ git commit -m "update"
 git push
 ```
 
-推送后约 1 分钟自动重建，刷新 `nanxiuzi.github.io/hanzi-arcade/` 就能看到。
+推送后约 1 分钟自动重建，刷新 `nanxiuzi.github.io/hanzi-quiz/` 就能看到。
 
 **两个已经处理过的坑**：
 
-- 站内路径全部改成了相对路径（`favicon.svg`、`../assets/site.css` 等）。原来用的 `/favicon.svg` 在 `github.io/hanzi-arcade/` 这种子路径下会 404，现在不会了。
+- 站内路径全部改成了相对路径（`favicon.svg`、`../assets/site.css` 等）。原来用的 `/favicon.svg` 在 `github.io/hanzi-quiz/` 这种子路径下会 404，现在不会了。
 - `_headers` 只在 Cloudflare 生效，GitHub Pages 会直接忽略它——不影响页面打开，只是少了那几个安全响应头。
 
 **绑自有域名**：仓库 Settings → Pages → Custom domain 填域名；DNS 那边给 `A` 记录（或 `CNAME` 指向 `nanxiuzi.github.io`）。绑完后建议在仓库根目录放一个 `CNAME` 文件写上域名，防止以后重新部署时丢配置。
@@ -116,9 +122,9 @@ Cloudflare Pages 免费额度足够这个站用一辈子：每月 500 次构建�
 **方式 A：网页拖拽（最快，1 分钟）**
 
 1. 登录 https://dash.cloudflare.com → 左侧 **Workers & Pages** → **Create** → **Pages** → **Upload assets**。
-2. 项目名填 `hanzi-arcade`。
+2. 项目名填 `hanzi-quiz`。
 3. 把 `hanzi-arcade-site` **文件夹里的内容**（不是文件夹本身）拖进去，或上传同目录的 `hanzi-arcade-site.zip`。
-4. Deploy，拿到 `hanzi-arcade.pages.dev` 的临时地址，先打开验一遍。
+4. Deploy，拿到 `hanzi-quiz.pages.dev` 的临时地址，先打开验一遍。
 
 **方式 B：命令行（后续更新更快）**
 
@@ -127,7 +133,7 @@ Cloudflare Pages 免费额度足够这个站用一辈子：每月 500 次构建�
 ```powershell
 cd C:\Users\huangrx220406010\Doubao\chats\2026-12-01\new-chat-1\hanzi-arcade-site
 npx wrangler login
-npx wrangler pages deploy . --project-name=hanzi-arcade
+npx wrangler pages deploy . --project-name=hanzi-quiz
 ```
 
 以后每次改完，重跑最后一行就发布新版。`wrangler login` 会弹浏览器授权，只需要一次。

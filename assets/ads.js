@@ -1,4 +1,4 @@
-/* Hanzi Arcade — AdSense loader.
+/* Hanzi Quiz — AdSense loader.
    Nothing is fetched and no cookie is set until window.HANZI_ADS.client is filled in.
    When it is empty the placeholder slots collapse, so the site ships ad-free. */
 (function () {
