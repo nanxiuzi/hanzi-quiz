@@ -12,10 +12,20 @@
 | `assets/site.css` | 内容页共用样式 |
 | `assets/ads.js` | 广告位加载器（未配置时自动折叠广告位，不加载任何外部脚本） |
 | `favicon.svg` | 站点图标 |
-| `learn/index.html` | 学习中心 |
+| `learn/index.html` | 学习中心（13 篇指南的总目录） |
+| `learn/hello-in-chinese.html` | 打招呼：你好/您好/嗨/早上好 的场合区别 |
+| `learn/pinyin-chart.html` | 拼音全表：声母、韵母、声调符号位置、变调规则 |
 | `learn/tones.html` | 四声讲解页 |
+| `learn/difficult-sounds.html` | j/q/x vs zh/ch/sh vs z/c/s vs r/ü 的发音位置 |
+| `learn/chinese-numbers.html` | 数字 1–100、价格、电话号码、万/亿的进位差异 |
+| `learn/measure-words.html` | 量词：个/只/条/张 等 15 个高频量词 |
+| `learn/word-order.html` | 语序：时间+地点+动词、否定词、疑问词位置 |
 | `learn/hsk1-words.html` | HSK1 高频词表（100+ 词） |
+| `learn/hsk2-words.html` | HSK2 词表（130 词，七张主题表） |
 | `learn/radicals.html` | 30 个部首讲解 + 猜字法 |
+| `learn/stroke-order.html` | 笔顺：八种笔画、七条规则、逐字拆解 |
+| `learn/type-chinese.html` | 在各平台装拼音输入法 + 简拼等提速技巧 |
+| `learn/how-long-to-learn-chinese.html` | 学中文要多久：FSI 学时与各 HSK 级对应 |
 | `about.html` | 关于页（AdSense 审核会看） |
 | `privacy.html` | 隐私政策（AdSense 必需） |
 | `404.html` | 404 页 |
@@ -23,7 +33,7 @@
 | `ads.txt` | AdSense 授权文件（占位，审核后填真实 pub-id） |
 | `_headers` | Cloudflare Pages 的安全头与缓存策略 |
 
-**共 5 个内容页 + 1 个游戏页。** 这个量级足够过 Cloudflare，但对 AdSense 来说偏薄（见第 5 节）。
+**共 13 篇内容页 + 1 个游戏页（18 个 HTML）。** 这个体量可以提交 AdSense 了，但仍要注意"内容是否够独特"这一关（见第 5 节）。
 
 ---
 
@@ -142,21 +152,27 @@ npx wrangler pages deploy . --project-name=hanzi-arcade
 
 ## 5. 接广告（AdSense）
 
-先说清楚现实：**AdSense 对新站的门槛不是流量，是"内容厚度"**。现在这个包有 5 个内容页，其中 3 篇是真正的干货（四声、词表、部首），另外 2 篇（About / Privacy）是合规页。按经验，这个体量提交审核有较大概率被判定为 *low value content / insufficient content*，也就是"内容单薄"。
+先说清楚现实：**AdSense 对新站的门槛不是流量，是"内容厚度"与"独特性"**。现在这个包有 13 篇内容页，其中 11 篇是真正的干货（发音、语法、词表、写作），刚好过了"内容单薄"这条线；剩下要拼的是**是否被判定为模板化、搬运式内容**——这几篇都是针对外国人常见错误写的原创说明，不是词表堆砌，过审概率比之前高很多。
 
-**建议的顺序（别急着提交）**
+**建议的顺序**
 
 1. 先上线 + 绑域名，让站点真实可访问。
 2. 注册 **Google Search Console**，验证域名，提交 `https://你的域名/sitemap.xml`。
-3. **补内容到 10 篇以上**再申。优先补这类长尾页，每篇 800–1200 词，都是真实能搜到的需求：
-   - `how to say hello in Chinese`（你好/您好/嗨 的区别）
-   - `Chinese pinyin chart for beginners`（声母韵母表 + 发音要点）
-   - `HSK 2 vocabulary list`
-   - `how to type Chinese on a phone / keyboard`（输入法，外国人真会搜）
-   - `Chinese measure words: 个 只 条 张`
-   - `numbers in Chinese 1–100`
-   - `how long does it take to learn Chinese`
-4. 有 10–15 篇、站点被 Google 收录一部分之后，再去 https://adsense.google.com 提交。
+3. 等 2–4 周，让 Google 先收录一部分页面（`site:你的域名` 能看到几条就算开始了）。这一步别跳过：**零收录、零流量直接提交，被拒的概率最高**。
+4. 再去 https://adsense.google.com 提交。已有内容：打招呼、拼音全表、四声、难发音、数字、量词、语序、HSK1 词表、HSK2 词表、部首、笔顺、输入法、学习周期。
+5. 被拒也不慌。常见理由和处理：
+   - *low value content* → 每篇再加 200–300 词的实例，尤其是"实际对话里怎么用"。
+   - *site does not comply with policies* → 检查隐私政策链接、About 页、导航是否都能通。
+   - *insufficient content* → 再加 3–5 篇，不要靠拆分页面凑数量。
+
+**之后还能补的选题**（写一篇只需要一小时，但能覆盖很实的长尾搜索）：
+
+- `Chinese vs English grammar: what actually changes`
+- `How to read Chinese menus`（菜单词、点菜句式）
+- `Chinese family vocabulary`（爷爷/奶奶/外公/外婆 的区分，外国人常错）
+- `Talking about the weather in Chinese`
+- `Chinese slang you will hear on Douyin`
+- `How to apologise in Chinese`（对不起/不好意思/抱歉 的区别）
 
 **提交时要做的三件事**
 
