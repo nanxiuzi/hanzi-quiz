@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hanziquiz.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hanziquiz.com/games/match.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hanziquiz.com/games/pinyin.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hanziquiz.com/games/listen.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hanziquiz.com/games/tone.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hanziquiz.com/games/sentence.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hanziquiz.com/games/radical.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hanziquiz.com/games/assemble.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hanziquiz.com/games/quick.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://hanziquiz.com/learn/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://hanziquiz.com/learn/hello-in-chinese.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://hanziquiz.com/learn/pinyin-chart.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>

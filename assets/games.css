@@ -1,0 +1,73 @@
+/* =========================================================
+   Standalone game pages — embeds the arcade player inline
+   and adds page-level layout for the games/ directory.
+   ========================================================= */
+
+/* the player no longer floats above a page: it is the page */
+body.embed .scrim{
+  position:static;inset:auto;display:block;padding:0;background:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  opacity:1;pointer-events:auto;transition:none;z-index:auto;
+}
+body.embed .player{
+  width:100%;max-width:880px;max-height:none;margin:0 auto;
+  border-radius:20px;transform:none;transition:none;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+}
+body.embed .p-close{display:none}
+body.embed .p-stage{min-height:420px;max-height:none;overflow:visible}
+body.embed .result{min-height:420px}
+
+/* ---------- page shell ---------- */
+.gwrap{max-width:880px;margin:0 auto;padding:0 22px}
+.gtop{padding-top:34px}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.25)}
+.crumb a:hover{color:var(--text)}
+.crumb span{opacity:.5;margin:0 6px}
+.gtitle{font-size:clamp(28px,4.4vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.gtitle .hz{font-family:'Noto Serif SC',serif;font-size:.62em;color:var(--muted);font-weight:600;margin-left:10px;vertical-align:middle}
+.gmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.gmeta span{
+  font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#aab4c6;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+}
+.gintro{font-size:15.5px;line-height:1.72;color:#c8d0de;max-width:720px;margin:0 0 26px}
+.gintro b{color:var(--text)}
+
+/* ---------- how to play ---------- */
+.gsec{margin:44px 0}
+.gsec h2{font-size:19px;font-weight:650;letter-spacing:-.01em;margin:0 0 6px}
+.gsec .sub{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.gsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gstep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.gstep em{font-style:normal;font-size:10px;letter-spacing:.12em;color:#7f8b9d;display:block;margin-bottom:7px}
+.gstep h3{font-size:14px;margin:0 0 6px;font-weight:650}
+.gstep p{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
+
+/* ---------- related links ---------- */
+.glinks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.glink{
+  display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:.15s;
+}
+.glink:hover{background:var(--surface2);border-color:var(--line2);transform:translateY(-1px)}
+.glink b{font-size:13px;color:var(--text);display:block}
+.glink i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.glink .gl-dot{
+  width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+  font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700;color:#fff;
+}
+
+.gfoot-note{
+  display:flex;gap:11px;align-items:flex-start;padding:13px 15px;border-radius:12px;
+  background:rgba(246,200,96,.07);border:1px solid rgba(246,200,96,.22);
+  font-size:12.5px;line-height:1.65;color:#d8cfae;margin:22px 0 0;
+}
+.gfoot-note b{color:var(--gold)}
+
+@media(max-width:760px){
+  .gsteps{grid-template-columns:1fr}
+  .glinks{grid-template-columns:1fr}
+  .gtop{padding-top:24px}
+}
