@@ -1,0 +1,226 @@
+# Hanzi Arcade 上线手册（域名 → Cloudflare Pages → 广告）
+
+这个目录就是可直接部署的静态站点，没有构建步骤、没有依赖、没有服务端。上传即上线。
+
+---
+
+## 0. 包里有什么
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | 首页 + 8 个可玩游戏（全部逻辑内联，离线也能跑） |
+| `assets/site.css` | 内容页共用样式 |
+| `assets/ads.js` | 广告位加载器（未配置时自动折叠广告位，不加载任何外部脚本） |
+| `favicon.svg` | 站点图标 |
+| `learn/index.html` | 学习中心 |
+| `learn/tones.html` | 四声讲解页 |
+| `learn/hsk1-words.html` | HSK1 高频词表（100+ 词） |
+| `learn/radicals.html` | 30 个部首讲解 + 猜字法 |
+| `about.html` | 关于页（AdSense 审核会看） |
+| `privacy.html` | 隐私政策（AdSense 必需） |
+| `404.html` | 404 页 |
+| `robots.txt` / `sitemap.xml` | 搜索引擎 |
+| `ads.txt` | AdSense 授权文件（占位，审核后填真实 pub-id） |
+| `_headers` | Cloudflare Pages 的安全头与缓存策略 |
+
+**共 5 个内容页 + 1 个游戏页。** 这个量级足够过 Cloudflare，但对 AdSense 来说偏薄（见第 5 节）。
+
+---
+
+## 1. 上线前唯一必做的事：替换域名占位符
+
+全站（`index.html`、`about.html`、`privacy.html`、`learn/*.html`、`sitemap.xml`、`robots.txt`、`ads.txt`）里都写着 `YOURDOMAIN.com`，还有 `hello@YOURDOMAIN.com` 这个邮箱。
+
+在你买好域名之后，进到 `hanzi-arcade-site` 目录，跑这一条（PowerShell，把 `hanziarcade.com` 换成你的域名）：
+
+```powershell
+Get-ChildItem -Recurse -Include *.html,*.xml,*.txt | ForEach-Object {
+  (Get-Content $_.FullName -Raw) -replace 'YOURDOMAIN\.com','hanziarcade.com' |
+    Set-Content $_.FullName -NoNewline -Encoding utf8
+}
+```
+
+替换完随手验一下：
+
+```powershell
+Select-String -Path (Get-ChildItem -Recurse -Include *.html,*.xml,*.txt).FullName -Pattern 'YOURDOMAIN'
+```
+
+没有输出就说明干净了。邮箱那行也会一起被换掉，记得去邮箱后台真的建一个 `hello@你的域名` 别名，否则 `about.html` 里那个链接是死的。
+
+---
+
+## 2. 买域名
+
+**在哪买**
+
+- **Porkbun / Namecheap**：新注册便宜，`.com` 通常首年 8–12 美元，续费 10–15 美元。买完把 NS 改成 Cloudflare 的两个地址即可。
+- **Cloudflare Registrar**：按成本价卖，没有溢价续费，但部分 TLD 只支持"转入"不支持新注册。想省心就直接在 Cloudflare 后台搜索域名，能买就买，不能买就回 Porkbun。
+- 不建议在国内注册商买：解析和改 NS 麻烦，而且后面接 Cloudflare 要绕。
+
+**选什么名字**
+
+- 优先 `.com`，其次 `.app`、`.fun`、`.xyz`（便宜，但部分邮箱会拦 `.xyz` 发信）。
+- 名字要能被外国人念出来、拼得对。`hanziarcade.com` 这种"主题词 + 品类词"最好，也最好记。
+- 别用拼音缩写（`hzyd.com` 这种），老外记不住，SEO 也没帮助。
+
+**一个坑**：买之前一定在注册商页面搜一下商标/同名站，`hanzi` 相关的域名被占的概率不低，多准备 3 个备选。
+
+---
+
+## 3. 部署到 Cloudflare Pages
+
+Cloudflare Pages 免费额度足够这个站用一辈子：每月 500 次构建、无限带宽、无限请求。静态站不涉及备案问题（服务器在境外）。
+
+**方式 A：网页拖拽（最快，1 分钟）**
+
+1. 登录 https://dash.cloudflare.com → 左侧 **Workers & Pages** → **Create** → **Pages** → **Upload assets**。
+2. 项目名填 `hanzi-arcade`。
+3. 把 `hanzi-arcade-site` **文件夹里的内容**（不是文件夹本身）拖进去，或上传同目录的 `hanzi-arcade-site.zip`。
+4. Deploy，拿到 `hanzi-arcade.pages.dev` 的临时地址，先打开验一遍。
+
+**方式 B：命令行（后续更新更快）**
+
+你本机 Node 22 已经有了，直接：
+
+```powershell
+cd C:\Users\huangrx220406010\Doubao\chats\2026-12-01\new-chat-1\hanzi-arcade-site
+npx wrangler login
+npx wrangler pages deploy . --project-name=hanzi-arcade
+```
+
+以后每次改完，重跑最后一行就发布新版。`wrangler login` 会弹浏览器授权，只需要一次。
+
+**方式 C：接 GitHub**（想要"push 即发布"再考虑）
+
+建个仓库，把站点文件推到根目录，Cloudflare Pages 里连这个仓库，构建命令留空、输出目录填 `/`。优点是有版本记录，缺点是这套流程对一个静态站来说属于多余。
+
+---
+
+## 4. 绑自有域名
+
+1. 在 Cloudflare 添加你的域名（Add a site），选 Free 计划，按提示把注册商处的 NS 改成 Cloudflare 给的两个。
+2. 等 NS 生效（几分钟到 24 小时）。
+3. 回到 Pages 项目 → **Custom domains** → **Set up a domain**，填 `hanziarcade.com`，再补一个 `www.hanziarcade.com`。
+4. 证书是自动签的，通常 1–2 分钟。
+5. 在 **Rules → Redirect Rules** 加一条：`www` → 主域名的 301。避免同一内容两个地址，SEO 会分散。
+
+**验证**：浏览器打开 `https://你的域名/`，按 F5 刷新看是否 200；再打开 `/learn/`、`/learn/tones.html`、随便敲一个不存在的路径看是否出 404 页。
+
+---
+
+## 5. 接广告（AdSense）
+
+先说清楚现实：**AdSense 对新站的门槛不是流量，是"内容厚度"**。现在这个包有 5 个内容页，其中 3 篇是真正的干货（四声、词表、部首），另外 2 篇（About / Privacy）是合规页。按经验，这个体量提交审核有较大概率被判定为 *low value content / insufficient content*，也就是"内容单薄"。
+
+**建议的顺序（别急着提交）**
+
+1. 先上线 + 绑域名，让站点真实可访问。
+2. 注册 **Google Search Console**，验证域名，提交 `https://你的域名/sitemap.xml`。
+3. **补内容到 10 篇以上**再申。优先补这类长尾页，每篇 800–1200 词，都是真实能搜到的需求：
+   - `how to say hello in Chinese`（你好/您好/嗨 的区别）
+   - `Chinese pinyin chart for beginners`（声母韵母表 + 发音要点）
+   - `HSK 2 vocabulary list`
+   - `how to type Chinese on a phone / keyboard`（输入法，外国人真会搜）
+   - `Chinese measure words: 个 只 条 张`
+   - `numbers in Chinese 1–100`
+   - `how long does it take to learn Chinese`
+4. 有 10–15 篇、站点被 Google 收录一部分之后，再去 https://adsense.google.com 提交。
+
+**提交时要做的三件事**
+
+- 在 `index.html` 的 head 里把被注释掉的 `<meta name="google-adsense-account" ...>` 取消注释，填上你的 `ca-pub-` ID（这是最快的站点验证方式）。
+- `ads.txt` 里把 `pub-0000000000000000` 换成你的真实 ID。
+- 确认 `privacy.html`、`about.html` 都能打开，且页脚有链接到它们。
+
+审核一般 1–14 天。被拒会告诉你原因，最常见就是"内容单薄"和"站点导航/结构不清"，按提示补内容再提交，不要换域名重开。
+
+---
+
+## 6. 审核通过后：开广告位（改两行）
+
+广告位已经在页面里预留好了（首页网格下方一个、页面底部一个），现在因为没配置而被自动折叠，**访问者看不到任何空框，也不会加载任何外部脚本**。
+
+打开 `index.html`，搜 `window.HANZI_ADS`，把两个空值填上：
+
+```html
+<script>
+window.HANZI_ADS = {
+  client: "ca-pub-1234567890123456",                       // 你的发布商 ID
+  slots: { inline: "1234567890", bottom: "0987654321" }    // 广告单元 ID，按位填
+};
+</script>
+<script src="assets/ads.js" defer></script>
+```
+
+`slots` 的键必须和页面里的 `data-ad` 值对应（现在首页有 `inline` 和 `bottom` 两个）。哪个键留空，对应的广告位就继续保持隐藏——所以可以只开一处，先观察对体验的影响。
+
+保存 → 重新部署 → 刷新页面，广告位就出来了。
+
+**改广告位数量/位置**：在 HTML 里加 `<div class="ad-slot" data-ad="名字"></div>` 即可，`ads.js` 会自动接管，不用改脚本。
+
+**别做的事**：不要为了多赚把广告塞进游戏区域或结算弹窗里，AdSense 明文禁止诱导点击和遮挡内容，被封号一次基本没救。
+
+---
+
+## 7. 合规（会卡审核的两点）
+
+**EEA / UK / 瑞士的同意弹窗**：如果在这些地区有流量，Google 要求用经过认证的 CMP（同意管理平台）。AdSense 后台 → **Privacy & messaging** → 启用 GDPR 消息和 CCPA 消息，用 Google 自带的就行，免费，不用改代码。
+
+**ads.txt**：已放好占位文件，填真实 ID 后 Cloudflare 会直接当成静态文件返回，访问 `https://你的域名/ads.txt` 能打开就对了。
+
+---
+
+## 8. 现实收入预期（别抱太高期望）
+
+教育类、欧美流量的展示广告 RPM（每千次浏览收入）大致在 **1–5 美元**，中文学习这个垂类偏小众，取中位数算 2 美元：
+
+| 月访问量 | 月收入（估算） |
+|---|---|
+| 1,000 | 约 2 美元 |
+| 10,000 | 约 20 美元 |
+| 50,000 | 约 100 美元 |
+| 200,000 | 约 400 美元 |
+
+AdSense 起付线 100 美元。也就是说，**这个站短期内是"回本域名钱"，不是收入项目**。真正的价值在于：它是一个能长期挂着的、可迭代的作品，流量起来之后可以接更值钱的东西（iTalki / Preply 的推荐佣金、Amazon 中文教材链接、自己卖 PDF 词表）。
+
+如果目标是"尽快见到钱"，AdSense 是最慢的一条路；先做内容拿搜索流量，是这个模式里唯一有效的顺序。
+
+---
+
+## 9. 拉第一批流量的具体动作
+
+按性价比排序，都是能当天做完的：
+
+1. **Search Console 提交 sitemap**，然后等 3–7 天看有没有开始被收录。新站收录慢是正常的，别反复重提交。
+2. **Reddit**：`r/ChineseLanguage`、`r/languagelearning` 有严格的自我推广规则。不要直接发链接帖，去回答"怎么练声调""推荐什么 App"这类问题，在回答里自然提到"我自己做了个小站"——这种帖子能活，纯广告帖会被秒删。
+3. **Hacker News 的 Show HN**：标题写成 `Show HN: Free mini-games for learning Chinese characters`，正文说清楚做了什么、为什么做、技术栈是纯静态无依赖。这类"个人做的小工具"在 HN 上有稳定曝光。
+4. **Product Hunt**：需要准备 3–5 张截图和一个 30 秒的使用说明，适合在正式发布那周做。
+5. **短视频**：把你玩"Tone Trainer"的 15 秒录屏发 TikTok / YouTube Shorts / Instagram Reels，标题 `Can you hear the 4 Chinese tones?`。这类"测验式"内容天然有互动，是这个垂类最有效的冷启动方式。
+6. **中文教学社区**：Twitter/X 上搜 `#ChineseLearning`、`#HSK`，关注那些做中文教学的账号，转发互动，别一上来就发广告。
+
+---
+
+## 10. 之后可以加的东西（按投入产出排）
+
+- **多语言界面**：日/韩/西语用户学中文的量很大，加一层 `?lang=ja` 的文案切换，搜索面直接翻倍。
+- **更多游戏**：现在的 8 个已经覆盖了"认字/拼音/声调/部首/造句"，缺的是"打字"和"听力长句"，这两个是搜索需求最大的。
+- **每日一词**：一个 `/word/` 页面按日期渲染同一个词，能骗到"每日坚持"类回访流量，实现成本极低。
+- **进度/错题本**：目前最高分存在 localStorage，可以扩展到错题列表，显著提升回访率（有回访才有广告价值）。
+- **账号与云同步**：现阶段不建议做，静态站加后端会把这套东西的维护成本翻几倍。
+
+---
+
+## 附：常见问题
+
+**Q：能不能直接放国内服务器？**
+可以，但需要 ICP 备案，个人备案对"游戏/教育"类内容审核较严。既然目标是国外用户，放 Cloudflare 是最省事且合法的选择。
+
+**Q：Cloudflare Pages 会不会因为流量大收费？**
+免费计划的带宽和请求数不计量，只在极端滥用场景才会联系你。这个站不会碰到。
+
+**Q：广告没配置的时候，页面上的空框会不会很难看？**
+不会。`ads.js` 检测到 `client` 为空，会给广告位加 `.is-empty` 类直接隐藏，占位高度也不保留。
+
+**Q：改完文件怎么让线上生效？**
+方式 A 需要重新拖一次；方式 B 重跑 `wrangler pages deploy`。两种都在 1 分钟内完成，Cloudflare 会自动切到新版本。
