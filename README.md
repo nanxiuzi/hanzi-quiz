@@ -44,7 +44,7 @@
 如果以后换域名，重跑下面这条（把 `新域名.com` 换掉）即可：
 
 ```powershell
-cd C:\Users\huangrx220406010\Doubao\chats\2026-12-01\new-chat-1\hanzi-arcade-site
+cd E:\myworkspace\hanzi-quiz
 Get-ChildItem -Recurse -Include *.html,*.xml,*.txt | ForEach-Object {
   (Get-Content $_.FullName -Raw) -replace 'hanziquiz\.com','新域名.com' |
     Set-Content $_.FullName -NoNewline -Encoding utf8
@@ -78,7 +78,7 @@ Select-String -Path (Get-ChildItem -Recurse -Include *.html,*.xml,*.txt).FullNam
 **以后改内容怎么发**：
 
 ```powershell
-cd C:\Users\huangrx220406010\Doubao\chats\2026-12-01\new-chat-1\hanzi-arcade-site
+cd E:\myworkspace\hanzi-quiz
 git add -A
 git commit -m "update"
 git push
@@ -123,7 +123,7 @@ Cloudflare Pages 免费额度足够这个站用一辈子：每月 500 次构建�
 
 1. 登录 https://dash.cloudflare.com → 左侧 **Workers & Pages** → **Create** → **Pages** → **Upload assets**。
 2. 项目名填 `hanzi-quiz`。
-3. 把 `hanzi-arcade-site` **文件夹里的内容**（不是文件夹本身）拖进去，或上传同目录的 `hanzi-arcade-site.zip`。
+3. 把 `hanzi-quiz` **文件夹里的内容**（不是文件夹本身）拖进去，或上传同目录的 `hanzi-quiz.zip`。
 4. Deploy，拿到 `hanzi-quiz.pages.dev` 的临时地址，先打开验一遍。
 
 **方式 B：命令行（后续更新更快）**
@@ -131,7 +131,7 @@ Cloudflare Pages 免费额度足够这个站用一辈子：每月 500 次构建�
 你本机 Node 22 已经有了，直接：
 
 ```powershell
-cd C:\Users\huangrx220406010\Doubao\chats\2026-12-01\new-chat-1\hanzi-arcade-site
+cd E:\myworkspace\hanzi-quiz
 npx wrangler login
 npx wrangler pages deploy . --project-name=hanzi-quiz
 ```
