@@ -1,10 +1,11 @@
 /* Hanzi Quiz — AdSense loader.
-   Nothing is fetched and no cookie is set until window.HANZI_ADS.client is filled in.
-   When it is empty the placeholder slots collapse, so the site ships ad-free. */
+   The publisher ID is filled in, so the AdSense script loads on every page once the
+   site is approved. Ad units stay collapsed until their slot IDs are supplied. */
 (function () {
   var cfg = window.HANZI_ADS || {};
   var slots = Array.prototype.slice.call(document.querySelectorAll('.ad-slot'));
-  var client = String(cfg.client || '').trim();
+  var DEFAULT_CLIENT = 'ca-pub-8441283338296179';
+  var client = String(cfg.client || DEFAULT_CLIENT).trim();
   var map = cfg.slots || {};
 
   if (!client) {
