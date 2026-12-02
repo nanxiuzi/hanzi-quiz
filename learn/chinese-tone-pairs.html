@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tone pairs in Mandarin: why two syllables are harder than one · Hanzi Quiz</title>
+<meta name="description" content="Single tones are easy; tone pairs are where accents show. Practise the 16 combinations, the 3-3 sandhi rule, and the neutral tone.">
+<link rel="canonical" href="https://hanziquiz.com/learn/chinese-tone-pairs.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Tone pairs in Mandarin: why two syllables are harder than one">
+<meta property="og:description" content="Single tones are easy; tone pairs are where accents show. Practise the 16 combinations, the 3-3 sandhi rule, and the neutral tone.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hanziquiz.com/learn/chinese-tone-pairs.html">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Tone pairs in Mandarin: why two syllables are harder than one","description":"Single tones are easy; tone pairs are where accents show. Practise the 16 combinations, the 3-3 sandhi rule, and the neutral tone.","inLanguage":"en","url":"https://hanziquiz.com/learn/chinese-tone-pairs.html","author":{"@type":"Organization","name":"Hanzi Quiz"},"publisher":{"@type":"Organization","name":"Hanzi Quiz","url":"https://hanziquiz.com/"},"isPartOf":{"@type":"WebSite","name":"Hanzi Quiz","url":"https://hanziquiz.com/"}}
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">汉</span>
+      <span class="brand-text"><strong>Hanzi Quiz</strong><em>汉字问答</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Play</a>
+      <a href="index.html">Learn</a>
+      <a href="tones.html">Tones</a>
+      <a href="hsk1-words.html">HSK 1</a>
+      <a href="hsk2-words.html">HSK 2</a>
+      <a href="radicals.html">Radicals</a>
+    </nav>
+    <div class="nav-right"><a class="btn-sm" href="../index.html#games">▶ Play a game</a></div>
+  </div>
+</header>
+
+<main class="wrap article">
+  <div class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Learn</a> / Pronunciation</div>
+  <h1>Tone pairs: the drill that fixes your accent</h1>
+  <p class="lede">You can say mā and mà separately and feel fine, then say 妈妈 and 马上 and sound foreign. Mandarin tones change shape when they meet, and that is what accent really is.</p>
+
+  <h2>Why pairs behave differently</h2>
+  <p>Tones are pitch contours measured against the syllables around them. A first tone stays high only if it starts from a neutral baseline; a fourth tone only falls fully if the next syllable does not pull it up. In fast speech the contours compress, and learners who practised only isolated syllables keep the full contours — which sounds stilted.</p>
+  <p>So practise in pairs from day one: 妈妈 (1-1), 谢谢 (4-4), 你好 (3-3), 中国 (1-2).</p>
+
+  <h2>The 3-3 rule (sandhi)</h2>
+  <p>Two third tones in a row: the first becomes a second tone. 你好 is written nǐ hǎo and pronounced ní hǎo. 很冷 → hén lěng. With three third tones, group from the end: 我很好 → wó hén hǎo.</p>
+  <table>
+    <tr><th>Written</th><th>Pronounced</th></tr>
+    <tr><td class="hz">你好 nǐ hǎo</td><td class="hz">ní hǎo</td></tr>
+    <tr><td class="hz">很冷 hěn lěng</td><td class="hz">hén lěng</td></tr>
+    <tr><td class="hz">可以 kěyǐ</td><td class="hz">kéyǐ</td></tr>
+  </table>
+  <p>You do not need to write the changed tone. You do need to say it, or you will sound like you are reading a dictionary.</p>
+
+  <h2>四声半三声 and the half-third</h2>
+  <p>In speech, a third tone followed by any other tone often only dips and never rises — the “half third”. 你好吗 and 我很好 both flatten the third tone. This is why textbook audio and real speech differ.</p>
+
+  <h2>The neutral tone (轻声)</h2>
+  <p>Some syllables lose their tone entirely: 妈妈 (māma), 谢谢 (xièxie), 朋友 (péngyou), 东西 (dōngxi). The second syllable is short and flat. Learners who pronounce both syllables with full tones sound emphatic and slightly odd.</p>
+
+  <h2>How to drill</h2>
+  <ul>
+    <li>Pick five pairs per day, say them ten times each, alternating the order.</li>
+    <li>Record yourself, then compare with a native clip — you will hear the contour, not just the vowel.</li>
+    <li>Use Tone Trainer for the single-tone reflex, then read whole phrases aloud for the pair behaviour.</li>
+  </ul>
+
+  <div class="tip"><b>One trick.</b> Hum the melody of a sentence before saying the words. Once the pitch is right, adding consonants is easy; learners usually do the opposite and never fix the pitch.</div>
+
+  <p><a class="btn-sm" href="../games/tone.html">▶ Play Tone Trainer</a></p>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Hanzi Quiz · free games for learning Chinese</span>
+    <div class="foot-links">
+      <a href="../index.html">Play</a>
+      <a href="index.html">Learn</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('[data-say]');
+  var voice = null;
+  function load() {
+    if (!('speechSynthesis' in window)) return;
+    var vs = speechSynthesis.getVoices() || [];
+    voice = vs.filter(function (v) { return /zh|cmn/i.test(v.lang); })[0] || null;
+  }
+  if ('speechSynthesis' in window) {
+    load();
+    speechSynthesis.addEventListener('voiceschanged', load);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!voice) load();
+      if (!voice) { b.textContent = 'no zh voice'; return; }
+      var u = new SpeechSynthesisUtterance(b.getAttribute('data-say'));
+      u.voice = voice; u.lang = voice.lang || 'zh-CN'; u.rate = 0.8;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+  });
+})();
+</script>
+</body>
+</html>
