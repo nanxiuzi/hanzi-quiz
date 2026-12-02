@@ -1384,10 +1384,11 @@ if (isArcade) {
 if (LEVEL_FROM_URL && LEVEL_FROM_URL !== 'all') {
   const lvLabel = LEVEL_FROM_URL === '12' ? 'HSK 1–2' : 'HSK ' + LEVEL_FROM_URL;
 
-  $$('a[href*="games/"]').forEach(a => {
-    const href = a.getAttribute('href');
-    if (!href || href.indexOf('level=') !== -1) return;
-    a.setAttribute('href', href + (href.indexOf('?') !== -1 ? '&' : '?') + 'level=' + LEVEL_FROM_URL);
+  $$('a').forEach(a => {
+    const href = a.getAttribute('href') || '';
+    /* 游戏目录内的互链是同级相对路径，如 listen.html */
+    if (!/^[a-z]+\.html$/.test(href)) return;
+    a.setAttribute('href', href + '?level=' + LEVEL_FROM_URL);
   });
 
   const gtitle = document.querySelector('.gtitle') || document.querySelector('h1');
