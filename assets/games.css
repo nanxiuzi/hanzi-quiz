@@ -71,3 +71,6 @@ body.embed .result{min-height:420px}
   .glinks{grid-template-columns:1fr}
   .gtop{padding-top:24px}
 }
+
+.lvbadge{display:inline-flex;align-items:center;gap:5px;margin:-4px 0 20px;padding:5px 12px;border-radius:999px;background:rgba(255,143,110,.13);color:#ff8f6e;font-size:12px;letter-spacing:.02em}
+.lvbadge b{font-weight:700}
