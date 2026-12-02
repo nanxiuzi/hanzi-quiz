@@ -1201,11 +1201,14 @@ let levelFilter = 'all';
 let catFilter = 'all';
 let query = '';
 
-/* 级别可由 URL 指定：?level=1|2|3|12 */
+/* 级别可由 URL 指定：?level=1…4|12|all */
 const LEVEL_FROM_URL = (function () {
   try {
     const v = new URLSearchParams(location.search).get('level');
-    return (v === '1' || v === '2' || v === '3' || v === '12') ? v : (v === 'all' ? 'all' : null);
+    if (!v) return null;
+    if (v === 'all') return 'all';
+    if (v === '12') return '12';
+    return /^[1-6]$/.test(v) ? v : null;
   } catch (e) { return null; }
 })();
 if (LEVEL_FROM_URL) levelFilter = LEVEL_FROM_URL;
