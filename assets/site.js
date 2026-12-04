@@ -194,6 +194,7 @@ const WORDS = [
 {h:'报纸',p:"bàozhǐ",e:"newspaper",lv:2},
 {h:'北',p:"běi",e:"north",lv:2},
 {h:'比',p:"bǐ",e:"than, to compare",lv:2},
+{h:'便宜',p:"piányi",e:"cheap, inexpensive",lv:2},
 {h:'别',p:"bié",e:"don't",lv:2},
 {h:'宾馆',p:"bīnguǎn",e:"hotel",lv:2},
 {h:'唱歌',p:"chànggē",e:"to sing",lv:2},
@@ -357,6 +358,7 @@ const WORDS = [
 {h:'差',p:"chà",e:"to differ; short of",lv:3},
 {h:'超市',p:"chāoshì",e:"supermarket",lv:3},
 {h:'衬衫',p:"chènshān",e:"shirt",lv:3},
+{h:'成绩',p:"chéngjì",e:"grade, result (of a test)",lv:3},
 {h:'城市',p:"chéngshì",e:"city",lv:3},
 {h:'迟到',p:"chídào",e:"to be late",lv:3},
 {h:'出生',p:"chūshēng",e:"to be born",lv:3},
@@ -387,6 +389,7 @@ const WORDS = [
 {h:'对话',p:"duìhuà",e:"dialogue",lv:3},
 {h:'饿',p:"è",e:"hungry",lv:3},
 {h:'而且',p:"érqiě",e:"moreover, and also",lv:3},
+{h:'发烧',p:"fāshāo",e:"to have a fever",lv:3},
 {h:'发现',p:"fāxiàn",e:"to discover",lv:3},
 {h:'方便',p:"fāngbiàn",e:"convenient",lv:3},
 {h:'放',p:"fàng",e:"to put, to place",lv:3},
@@ -1070,8 +1073,13 @@ const WORDS = [
 {h:'日记',p:"rìjì",e:"diary",lv:4},
 {h:'入口',p:"rùkǒu",e:"entrance",lv:4},
 {h:'软',p:"ruǎn",e:"soft",lv:4},
+{h:'温度',p:"wēndù",e:"temperature",lv:4},
+{h:'小区',p:"xiǎoqū",e:"neighbourhood, residential compound",lv:4},
+{h:'修理',p:"xiūlǐ",e:"to repair, to fix",lv:4},
 {h:'长城',p:"Chángchéng",e:"the Great Wall",lv:4},
-{h:'重复',p:"chóngfù",e:"to repeat",lv:4}
+{h:'质量',p:"zhìliàng",e:"quality",lv:4},
+{h:'重复',p:"chóngfù",e:"to repeat",lv:4},
+{h:'租',p:"zū",e:"to rent",lv:4}
 ];
 
 const SENTENCES = [

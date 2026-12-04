@@ -22,6 +22,14 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"Hanzi Quiz","applicationCategory":"EducationalApplication","operatingSystem":"Any","url":"https://hanziquiz.com/","description":"Free mini-games for learning Chinese characters, pinyin, tones and word order. HSK 1–4 vocabulary.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <link rel="stylesheet" href="assets/app.css?v=20261202f">
+<style>
+.topics{margin:60px 0 10px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px;margin-top:20px}
+.topic-grid a{display:block;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);text-decoration:none;transition:.18s}
+.topic-grid a:hover{border-color:rgba(255,143,110,.4);background:rgba(255,143,110,.06);transform:translateY(-2px)}
+.topic-grid b{display:block;font-size:15px;color:#e8ecf3;font-weight:650;margin-bottom:4px}
+.topic-grid span{font-size:12px;color:#6f7b8e;letter-spacing:.04em}
+</style>
 </head>
 <body>
 
@@ -35,6 +43,7 @@
       <a href="#games">Games</a>
       <a href="learn/">Learn</a>
       <a href="hsk/">HSK levels</a>
+      <a href="topics/index.html">Vocabulary</a>
       <a href="#how">How it works</a>
     </nav>
     <div class="nav-right">
@@ -94,6 +103,26 @@
       <div><b>50</b><span>radicals covered</span></div>
       <div><b>0</b><span>accounts needed</span></div>
     </div>
+
+    <section class="topics" id="topics">
+      <h2>Vocabulary by topic</h2>
+      <p class="sub">Twelve word lists rebuilt around situations instead of exam levels — the same 1,069 words, grouped the way you actually need them.</p>
+      <div class="topic-grid">
+        <a href="topics/food-and-drink.html"><b>Food and drink</b><span>48 words</span></a>
+        <a href="topics/family-and-people.html"><b>Family and people</b><span>41 words</span></a>
+        <a href="topics/time-and-dates.html"><b>Time and dates</b><span>44 words</span></a>
+        <a href="topics/travel-and-transport.html"><b>Travel and transport</b><span>50 words</span></a>
+        <a href="topics/work-and-money.html"><b>Work and money</b><span>40 words</span></a>
+        <a href="topics/body-and-health.html"><b>Body and health</b><span>46 words</span></a>
+        <a href="topics/home-and-living.html"><b>Home and living</b><span>40 words</span></a>
+        <a href="topics/shopping-and-clothes.html"><b>Shopping and clothes</b><span>39 words</span></a>
+        <a href="topics/weather-and-seasons.html"><b>Weather and seasons</b><span>28 words</span></a>
+        <a href="topics/feelings-and-character.html"><b>Feelings and character</b><span>35 words</span></a>
+        <a href="topics/school-and-study.html"><b>School and study</b><span>42 words</span></a>
+        <a href="topics/technology-and-media.html"><b>Technology and media</b><span>24 words</span></a>
+      </div>
+      <p class="sub" style="margin-top:18px"><a href="topics/">See all twelve lists →</a></p>
+    </section>
 
     <section class="how" id="how">
       <h2>How it works</h2>
