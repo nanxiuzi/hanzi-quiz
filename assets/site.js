@@ -1257,7 +1257,7 @@ const GAMES = [
 function cardHTML(g, i){
   const best = store.best[g.id] || 0;
   return `<article class="card" data-id="${g.id}" data-cat="${g.cat}" style="animation-delay:${i * 45}ms;--g1:${g.g1};--g2:${g.g2}">
-    <a class="cover" href="games/${g.id}.html" aria-label="Play ${esc(g.title)} - full game page">
+    <a class="cover" href="games/${g.id}" aria-label="Play ${esc(g.title)} - full game page">
       <span class="badge">${esc(g.tag)}</span>
       <span class="lvl-tag">${esc(g.lvTag)}</span>
       <span class="cover-glyph hz">${g.glyph}</span>
@@ -1382,7 +1382,7 @@ function openGame(id){
 function closePlayer(){
   clearTimers();
   if ('speechSynthesis' in window) { try{ speechSynthesis.cancel(); }catch(e){} }
-  if (EMBEDDED) { location.href = '../index.html'; return; }
+  if (EMBEDDED) { location.href = '../'; return; }
   $('#scrim').classList.remove('open');
   document.body.style.overflow = '';
   currentGame = null;
@@ -1876,7 +1876,7 @@ if (LEVEL_FROM_URL && LEVEL_FROM_URL !== 'all') {
   $$('a').forEach(a => {
     const href = a.getAttribute('href') || '';
     /* 游戏目录内的互链是同级相对路径，如 listen.html */
-    if (!/^[a-z]+\.html$/.test(href)) return;
+    if (!/^[a-z]+$/.test(href)) return;
     a.setAttribute('href', href + '?level=' + LEVEL_FROM_URL);
   });
 
