@@ -13,11 +13,15 @@
     return;
   }
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.crossOrigin = 'anonymous';
-  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
-  document.head.appendChild(s);
+  /* Pages now ship the AdSense loader in <head> (needed for Auto ads + site review).
+     Only inject it here if a page is missing it, so it never loads twice. */
+  if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+    document.head.appendChild(s);
+  }
 
   slots.forEach(function (el) {
     var slot = String(map[el.getAttribute('data-ad')] || '').trim();
