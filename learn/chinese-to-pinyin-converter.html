@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese to pinyin converter: free, with tone marks and audio · Hanzi Quiz</title>
+<meta name="description" content="Free Chinese to pinyin converter: paste Chinese text and get pinyin with tone marks, tone numbers or no tones — as ruby text above the characters or as a plain line. Handles common multi-sound characters like 银行 and 行长. Copy and listen.">
+<link rel="canonical" href="https://hanziquiz.com/learn/chinese-to-pinyin-converter">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Chinese to pinyin converter — tone marks, numbers or none">
+<meta property="og:description" content="Free Chinese to pinyin converter: paste Chinese text and get pinyin with tone marks, tone numbers or no tones — as ruby text above the characters or as a plain line. Handles common multi-sound characters like 银行 and 行长. Copy and listen.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hanziquiz.com/learn/chinese-to-pinyin-converter">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=20261214a">
+<link rel="stylesheet" href="../assets/cny.css?v=20261214a">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert Chinese characters to pinyin?","acceptedAnswer":{"@type":"Answer","text":"Paste or type Chinese into the box above. The pinyin appears immediately, either above each character or as one line you can copy. Choose tone marks (nǐ hǎo), tone numbers (ni3 hao3) or no tones (ni hao)."}},{"@type":"Question","name":"Why does one character have two pinyin readings?","acceptedAnswer":{"@type":"Answer","text":"About one in ten common characters has more than one sound, and the right one depends on the word. 行 is xíng in 行动 but háng in 银行; 长 is cháng in 长城 but zhǎng in 校长. The converter reads common words as a whole first, so these come out right in most everyday text."}},{"@type":"Question","name":"Is the converter always correct?","acceptedAnswer":{"@type":"Answer","text":"For everyday vocabulary it is reliable, but no automatic tool is perfect. Names, rare words and a few context-dependent characters (like 得, 地 and 着) can come out wrong, so check anything important with a dictionary or a native speaker."}},{"@type":"Question","name":"Does it work with traditional characters?","acceptedAnswer":{"@type":"Answer","text":"The tool is built for simplified Chinese. Traditional characters that are not in the simplified set are shown without pinyin."}},{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs entirely in your browser, and nothing is sent to a server."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Chinese to Pinyin Converter","url":"https://hanziquiz.com/learn/chinese-to-pinyin-converter","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<meta name="google-adsense-account" content="ca-pub-8441283338296179">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8441283338296179" crossorigin="anonymous"></script>
+<meta property="og:image" content="https://hanziquiz.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Hanzi Quiz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hanziquiz.com/og.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="../"><span class="brand-mark">汉</span><span class="brand-text"><strong>Hanzi Quiz</strong><em>汉字问答</em></span></a>
+    <nav class="nav-links">
+      <a href="../">Play</a><a href="./">Learn</a><a href="chinese-new-year-greetings">New Year</a><a href="../hsk/hsk-1">HSK 1</a><a href="../hsk/hsk-2">HSK 2</a><a href="radicals">Radicals</a><a href="../topics/">Vocabulary</a>
+    </nav>
+    <div class="nav-right"><a class="btn-sm" href="../#games">▶ Play a game</a></div>
+  </div>
+</header>
+
+<main class="wrap article">
+  <div class="crumb"><a href="../">Home</a> / <a href="./">Learn</a> / Chinese to pinyin</div>
+  <h1>Chinese to pinyin converter</h1>
+  <p class="lede">Paste Chinese text and get pinyin instantly, with tone marks, tone numbers or no tones. It reads common words as a whole, so characters like <span class="hz">行</span> and <span class="hz">长</span> usually get the right sound. Everything runs in your browser.</p>
+
+  <div class="zbox" id="pyin">
+    <label class="py-lab" for="pytext">Chinese text</label>
+    <textarea id="pytext" rows="5" maxlength="3000" placeholder="Paste or type Chinese here, e.g. 我爱学中文" spellcheck="false"></textarea>
+    <div class="py-bar">
+      <div class="py-group"><span>Tones</span>
+        <button type="button" class="on" data-opt="style" data-val="marks">nǐ hǎo</button>
+        <button type="button" data-opt="style" data-val="numbers">ni3 hao3</button>
+        <button type="button" data-opt="style" data-val="none">ni hao</button></div>
+      <div class="py-group"><span>Layout</span>
+        <button type="button" class="on" data-opt="view" data-val="ruby">Above characters</button>
+        <button type="button" data-opt="view" data-val="line">One line</button></div>
+    </div>
+    <div class="py-bar">
+      <button type="button" class="btn-sm py-act" data-act="sample">Try an example</button>
+      <button type="button" class="py-ghost" data-act="copy">Copy pinyin</button>
+      <button type="button" class="py-ghost" data-act="speak">▶ Listen</button>
+      <button type="button" class="py-ghost" data-act="clear">Clear</button>
+      <span id="pystat" class="py-stat"></span>
+    </div>
+    <div id="pyout" aria-live="polite"></div>
+  </div>
+
+  <h2>How pinyin works in one minute</h2>
+  <p>Pinyin writes the sound of Chinese in Latin letters. Every syllable has an initial (like <i>n</i>), a final (like <i>ǐ</i>) and a tone, shown by a mark above the vowel or a number after the syllable. <span class="hz">你好</span> is <b>nǐ hǎo</b>, or <b>ni3 hao3</b> when you cannot type tone marks. The <a href="pinyin-chart">pinyin chart</a> lists every initial and final.</p>
+
+  <h2>Where the tone mark goes</h2>
+  <table class="cny"><thead><tr><th>If the syllable has…</th><th>Rule</th><th>Examples</th></tr></thead><tbody>
+<tr><td>a or e</td><td>The mark goes on it: hǎo, lèi, měi</td><td class="py">hǎo, mèi, tiān</td></tr>
+<tr><td>ou</td><td>The mark goes on the o: gǒu, zhōu</td><td class="py">gǒu, lóu</td></tr>
+<tr><td>any other pair of vowels</td><td>The mark goes on the second vowel: guì, jiǔ</td><td class="py">guì, jiǔ, duì</td></tr>
+</tbody></table>
+  <p>Two details trip people up. A syllable starting a word after another can need an apostrophe to separate it: <span class="hz">西安</span> is <b>Xī’ān</b> (two syllables), not <b>Xiān</b>. And <i>ü</i> is written <i>u</i> after j, q, x and y (<span class="hz">去</span> is <b>qù</b> but <span class="hz">女</span> is <b>nǚ</b>).</p>
+
+  <div class="tip"><b>Hearing it matters more than seeing it.</b> Pinyin shows the tone, but it does not teach you to hear it. Use the Listen button above, then train your ear in <a href="../games/tone">Tone Trainer</a> and <a href="../games/listen">Listen &amp; Pick</a>.</div>
+
+  <h2>Characters with more than one sound</h2>
+  <p>Chinese has about a thousand common characters with two or more readings, and a good converter has to decide from context. This one first looks for whole words, which fixes most cases:</p>
+  <table class="cny"><thead><tr><th>Character</th><th>Reading 1</th><th>Reading 2</th></tr></thead><tbody>
+<tr><td class="hz">行</td><td><span class="hz">行动</span> xíngdòng — action</td><td><span class="hz">银行</span> yínháng — bank</td></tr>
+<tr><td class="hz">长</td><td><span class="hz">长城</span> Chángchéng — Great Wall</td><td><span class="hz">校长</span> xiàozhǎng — principal</td></tr>
+<tr><td class="hz">重</td><td><span class="hz">重要</span> zhòngyào — important</td><td><span class="hz">重庆</span> Chóngqìng — Chongqing</td></tr>
+<tr><td class="hz">乐</td><td><span class="hz">快乐</span> kuàilè — happy</td><td><span class="hz">音乐</span> yīnyuè — music</td></tr>
+<tr><td class="hz">还</td><td><span class="hz">还是</span> háishi — or / still</td><td><span class="hz">还钱</span> huánqián — repay money</td></tr>
+</tbody></table>
+  <p>Context words that a program cannot see, such as the particle <span class="hz">得</span> (de / děi / dé) or <span class="hz">地</span> (de / dì), may still need a manual check. If you are learning, that is a feature: looking up why a character changed sound is a good way to remember it.</p>
+
+  <h2>Questions people ask</h2>
+  <h3>How do I convert Chinese characters to pinyin?</h3>
+  <p>Paste or type Chinese into the box above. The pinyin appears immediately, either above each character or as one line you can copy. Choose tone marks (nǐ hǎo), tone numbers (ni3 hao3) or no tones (ni hao).</p>
+  <h3>Why does one character have two pinyin readings?</h3>
+  <p>About one in ten common characters has more than one sound, and the right one depends on the word. 行 is xíng in 行动 but háng in 银行; 长 is cháng in 长城 but zhǎng in 校长. The converter reads common words as a whole first, so these come out right in most everyday text.</p>
+  <h3>Is the converter always correct?</h3>
+  <p>For everyday vocabulary it is reliable, but no automatic tool is perfect. Names, rare words and a few context-dependent characters (like 得, 地 and 着) can come out wrong, so check anything important with a dictionary or a native speaker.</p>
+  <h3>Does it work with traditional characters?</h3>
+  <p>The tool is built for simplified Chinese. Traditional characters that are not in the simplified set are shown without pinyin.</p>
+  <h3>Is my text uploaded anywhere?</h3>
+  <p>No. The conversion runs entirely in your browser, and nothing is sent to a server.</p>
+
+  <h2>Keep learning</h2>
+  <ul>
+    <li><a href="pinyin-chart">The pinyin chart</a> — all initials and finals on one page</li>
+    <li><a href="tones">The four tones, explained</a></li>
+    <li><a href="your-name-in-chinese">Your name in Chinese</a> — see your name with pinyin</li>
+    <li><a href="../hsk/">HSK vocabulary with pinyin</a> — 1,000+ words by level</li>
+  </ul>
+  <p><a class="btn-sm" href="../games/pinyin">▶ Play Pinyin Sprint</a></p>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Hanzi Quiz · free games for learning Chinese</span>
+    <div class="foot-links"><a href="../">Play</a><a href="../about">About</a><a href="../privacy">Privacy</a><a href="../sitemap">All pages</a></div>
+  </div>
+</footer>
+<script src="../assets/pinyin-data.js?v=20261214a"></script>
+<script src="../assets/pinyin-tool.js?v=20261214a"></script>
+</body>
+</html>
