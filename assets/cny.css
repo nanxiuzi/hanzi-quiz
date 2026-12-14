@@ -1,0 +1,72 @@
+/* Hanzi Quiz — Chinese New Year pages (loaded after site.css) */
+.cny-hero{position:relative;border:1px solid rgba(246,200,96,.22);border-radius:18px;padding:22px 22px 18px;margin:0 0 30px;
+  background:linear-gradient(135deg,rgba(224,52,37,.16),rgba(246,200,96,.06) 60%,rgba(255,255,255,.02));overflow:hidden}
+.cny-hero::after{content:'羊';position:absolute;right:-6px;bottom:-34px;font-family:'Noto Serif SC',serif;font-size:150px;font-weight:700;
+  color:rgba(246,200,96,.08);pointer-events:none;line-height:1}
+.cny-hero .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.cny-hero p{margin:6px 0 0;color:#d5dbe5}
+.cd{display:flex;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+.cd div{min-width:68px;padding:10px 8px;border-radius:12px;background:rgba(10,12,17,.55);border:1px solid var(--line2);text-align:center}
+.cd b{display:block;font-size:26px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.cd span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cd-done{font-size:20px;font-weight:600;color:var(--gold)}
+td .speak,li .speak{margin-left:0;padding:3px 9px}
+
+/* zodiac */
+.zbox{border:1px solid var(--line2);border-radius:16px;padding:20px;background:rgba(255,255,255,.035);margin:10px 0 28px}
+#zform{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+#zform label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#zform input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:#0f131b;color:var(--text);color-scheme:dark;min-width:200px}
+#zform button{border:0;cursor:pointer;font-family:inherit;padding:12px 18px}
+.z-card{display:flex;gap:18px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.z-glyph{flex:none;width:96px;height:96px;border-radius:20px;border:0;cursor:pointer;font-size:58px;font-weight:700;color:#fff;
+  background:linear-gradient(140deg,#ff6a46,#c92a1c);box-shadow:0 10px 26px rgba(224,52,37,.35)}
+.z-main h3{margin:2px 0 4px;font-size:24px}
+.z-k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.z-py{color:var(--gold);font-size:14px}
+.z-note{border-left:2px solid var(--gold);padding:8px 12px;background:rgba(246,200,96,.07);border-radius:0 8px 8px 0;font-size:14px}
+.z-trait{font-size:14.5px}
+.z-more{font-size:13px;color:var(--muted)}
+.z-err{color:#ff9b85;margin:14px 0 0}
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:18px 0 26px}
+.animal{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.03);scroll-margin-top:80px}
+.animal header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.animal .hz{font-size:34px;font-weight:700;color:#fff;line-height:1}
+.animal h3{margin:0;font-size:16px}
+.animal em{font-style:normal;color:var(--gold);font-size:13px}
+.animal p{font-size:13.5px;margin:0 0 8px}
+.animal small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.ytable td,.ytable th{white-space:nowrap}
+.ytable tr.now{background:rgba(246,200,96,.08)}
+
+/* quiz */
+.qbox{border:1px solid rgba(246,200,96,.25);border-radius:16px;padding:20px;margin:16px 0 30px;background:rgba(246,200,96,.04);min-height:150px}
+.q-start p{margin:0 0 12px}
+.q-start .btn-sm,.q-again{border:0;cursor:pointer;font-family:inherit}
+.q-head{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.q-prompt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.q-prompt .hz{font-size:40px;font-weight:700;color:#fff;line-height:1.1}
+.q-prompt em{font-style:normal;color:var(--gold);font-size:16px;flex-basis:100%}
+.q-ask{font-size:14px;color:var(--muted);margin:8px 0 10px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-opt{font:inherit;font-size:14.5px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;transition:.15s}
+.q-opt:hover:not([disabled]){border-color:var(--gold);background:rgba(246,200,96,.08)}
+.q-opt.ok{border-color:var(--jade);background:rgba(37,201,155,.16)}
+.q-opt.bad{border-color:#ff5c3d;background:rgba(255,92,61,.16)}
+.q-end b{display:block;font-size:40px;color:#fff}
+.q-end span{font-size:13px;color:var(--muted)}
+.q-miss{list-style:none;padding:0}
+.q-miss li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-miss .hz{font-size:20px;color:#fff}
+.q-miss em{font-style:normal;color:var(--gold)}
+.msg{white-space:pre-line;border:1px dashed var(--line2);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.03);font-size:14.5px;color:#d5dbe5}
+@media(max-width:760px){
+  .q-opts{grid-template-columns:1fr}
+  .z-card{flex-direction:column;gap:12px}
+  .cd div{min-width:60px}
+  .cd b{font-size:22px}
+}
+
+table.cny td.hz{width:auto;white-space:nowrap}
+table.cny td{vertical-align:top}
+@media(max-width:760px){table.cny{display:block;overflow-x:auto}table.cny td,table.cny th{white-space:normal}table.cny td.hz{white-space:nowrap}}
